@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-A desktop tool for frame-mixing, transcoding, and visual-feature experiments.
+AB Video Processor is a Python desktop app for mixing frames from two videos, comparing encoding settings, and testing FFmpeg hardware acceleration.
 
 The project samples, mixes, and re-encodes frames from two videos to evaluate how frame rate, encoding settings, and GPU acceleration affect the visual and data characteristics of the output. The repository name `AB-Video-Deduplicator` is the project's original name; it is now maintained as AB Video Processor.
 

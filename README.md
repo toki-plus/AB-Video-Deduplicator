@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-用于视频帧混合、格式转换与视觉特征实验的桌面工具。
+AB Video Processor 是基于 Python、PyQt5 和 FFmpeg 的视频处理桌面工具，用来对比两段视频的帧混合、重新编码和硬件加速效果。
 
 项目通过对两段视频进行抽帧、混合与重新编码，研究不同帧率、编码参数和 GPU 加速方案对输出视频视觉表现及数据特征的影响。仓库名 `AB-Video-Deduplicator` 为项目早期命名，现以 AB Video Processor 名义维护。
 
