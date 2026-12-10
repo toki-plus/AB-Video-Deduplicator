@@ -18,6 +18,27 @@ Choose a primary clip, a secondary clip, and an output path. Process the same in
   <em>Main application UI</em>
 </p>
 
+## Quick Start
+
+### Requirements
+
+- Python 3.8+
+- FFmpeg available on `PATH` (Windows: download from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/); macOS: `brew install ffmpeg`; Linux: `sudo apt install ffmpeg`)
+
+```bash
+git clone https://github.com/toki-plus/AB-Video-Deduplicator.git
+cd AB-Video-Deduplicator
+python -m venv venv
+```
+
+After activating the virtual environment:
+
+```bash
+pip install -r requirements.txt
+pyrcc5 src/resources.qrc -o src/resources.py   # compile Qt icon resources
+python src/main.py
+```
+
 ## Context
 
 Video production workflows often need repeatable experiments across frame rates, resolutions, mixing strategies, and encoding parameters. Running individual FFmpeg commands makes iteration difficult for non-technical users.
@@ -64,27 +85,6 @@ Frame composition per processing profile:
 
 Core technologies: Python, PyQt5, NumPy, OpenCV, and FFmpeg.
 
-## Quick Start
-
-### Requirements
-
-- Python 3.8+
-- FFmpeg available on `PATH` (Windows: download from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/); macOS: `brew install ffmpeg`; Linux: `sudo apt install ffmpeg`)
-
-```bash
-git clone https://github.com/toki-plus/AB-Video-Deduplicator.git
-cd AB-Video-Deduplicator
-python -m venv venv
-```
-
-After activating the virtual environment:
-
-```bash
-pip install -r requirements.txt
-pyrcc5 src/resources.qrc -o src/resources.py   # compile Qt icon resources
-python src/main.py
-```
-
 ## Usage
 
 1. Select two video sources you are authorized to process (content video A and material video B).
@@ -110,14 +110,12 @@ python src/main.py
 - [auto-usps-tracker](https://github.com/toki-plus/auto-usps-tracker) — Batch shipment tracking and Excel reporting for cross-border e-commerce
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
+## Get in touch
+
+If you try the tool, I’d be interested to hear what clips and settings you used and how the output turned out. If it helped, I’d appreciate a star.
+
+My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+
 ## License
 
 See [LICENSE](./LICENSE).
-
-## Save this project
-
-Star the project if you want a repeatable frame-mixing and encoding example to revisit.
-
-## About the author
-
-Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).

@@ -18,6 +18,27 @@
   <em>软件主界面</em>
 </p>
 
+## 快速开始
+
+### 环境要求
+
+- Python 3.8+
+- FFmpeg（需加入 `PATH`；Windows 可从 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 下载，macOS 用 `brew install ffmpeg`，Linux 用 `sudo apt install ffmpeg`）
+
+```bash
+git clone https://github.com/toki-plus/AB-Video-Deduplicator.git
+cd AB-Video-Deduplicator
+python -m venv venv
+```
+
+激活虚拟环境后安装依赖并启动：
+
+```bash
+pip install -r requirements.txt
+pyrcc5 src/resources.qrc -o src/resources.py   # 编译 Qt 图标资源
+python src/main.py
+```
+
 ## 项目背景
 
 仓库保留历史名称 `AB-Video-Deduplicator`。请仅使用你有权处理的视频。
@@ -66,27 +87,6 @@ Video A + Video B
 
 主要技术：Python、PyQt5、NumPy、OpenCV、FFmpeg。
 
-## 快速开始
-
-### 环境要求
-
-- Python 3.8+
-- FFmpeg（需加入 `PATH`；Windows 可从 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 下载，macOS 用 `brew install ffmpeg`，Linux 用 `sudo apt install ffmpeg`）
-
-```bash
-git clone https://github.com/toki-plus/AB-Video-Deduplicator.git
-cd AB-Video-Deduplicator
-python -m venv venv
-```
-
-激活虚拟环境后安装依赖并启动：
-
-```bash
-pip install -r requirements.txt
-pyrcc5 src/resources.qrc -o src/resources.py   # 编译 Qt 图标资源
-python src/main.py
-```
-
 ## 使用说明
 
 1. 选择两段拥有合法使用权的视频素材（内容视频 A 与素材视频 B）。
@@ -112,14 +112,12 @@ python src/main.py
 - [auto-usps-tracker](https://github.com/toki-plus/auto-usps-tracker) — 跨境电商批量物流追踪与 Excel 报告自动化
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
-## License
+## 联系我
 
-See [LICENSE](./LICENSE).
+如果你试过这个工具，欢迎告诉我用的是什么素材和设置，也想听听你对处理结果的看法。觉得项目有帮助的话，欢迎点个 Star。
 
-## 收藏项目
+[我的 GitHub 主页](https://github.com/toki-plus)上有联系方式和其他项目。有合作想法也可以发邮件给我。
 
-如果你想留一组可重复的视频编码与混合对照实验，欢迎点个 Star。
+## 许可证
 
-## 作者主页
-
-想看我做的其他工具，或对金融市场和量化交易感兴趣，欢迎访问 [Toki 的 GitHub 主页](https://github.com/toki-plus)。
+详见仓库中的 [LICENSE](./LICENSE)。
