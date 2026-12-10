@@ -6,9 +6,11 @@ Use two videos you own to compare how frame rate, mixing levels, and encoding se
 
 Public Python source. The interface shows two input clips, processing options, and logs. FFmpeg is required to run it.
 
+[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+
 ## Example workflow
 
-Choose a primary clip, a secondary clip, and an output path. Process the same inputs with two presets, then compare the visuals and logs. The output keeps the primary clip’s audio.
+Choose a primary clip, a secondary clip, and an output path. Process the same inputs with two presets, then compare the visuals and logs. The output uses the primary clip’s audio, re-encoded as AAC.
 
 ## Screenshots and demo
 
@@ -39,6 +41,20 @@ pyrcc5 src/resources.qrc -o src/resources.py   # compile Qt icon resources
 python src/main.py
 ```
 
+## Using the interface and workflow
+
+### Choose the two inputs
+
+A is the primary video, and B supplies frames for mixing. FFprobe reads the media details. If the resolutions differ, the program adjusts B to match A.
+
+### Compare frame rates and encoders
+
+Choose 60, 120, or 240 fps to compare the mixing presets. Keep the inputs the same and change only the frame rate to compare playback, file size, and processing time. Software encoding uses libx264. The GPU option uses NVIDIA NVENC.
+
+### Check the exported video and audio
+
+The output targets A’s dimensions and duration. B’s frames loop if needed. Audio from A is encoded as AAC. Try a few seconds of footage first and check the picture, duration, and audio track.
+
 ## Context
 
 Video production workflows often need repeatable experiments across frame rates, resolutions, mixing strategies, and encoding parameters. Running individual FFmpeg commands makes iteration difficult for non-technical users.
@@ -50,7 +66,7 @@ This project packages the workflow in a desktop interface with reusable settings
 - Inspect source media metadata (resolution, frame rate, duration, codec)
 - Sample and mix frames from two videos, with three processing profiles: 50% (60fps), 75% (120fps), and 87.5% (240fps)
 - Automatically align the material video's resolution to the content video, unifying frame rate and encoding parameters
-- Fully preserve the original audio track of the content video
+- Use the primary video’s audio, re-encoded as AAC.
 - Use NVIDIA NVENC hardware encoding when supported, significantly speeding up processing
 - PyQt5 interface with real-time progress and detailed logs — no command-line knowledge required
 - Runs on Windows, macOS, and Linux (with dependencies correctly installed)
@@ -110,11 +126,11 @@ Core technologies: Python, PyQt5, NumPy, OpenCV, and FFmpeg.
 - [auto-usps-tracker](https://github.com/toki-plus/auto-usps-tracker) — Batch shipment tracking and Excel reporting for cross-border e-commerce
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Get in touch
+## Contact
 
-If you try the tool, I’d be interested to hear what clips and settings you used and how the output turned out. If it helped, I’d appreciate a star.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
 
 ## License
 
