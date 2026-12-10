@@ -6,7 +6,17 @@ Use two videos you own to compare how frame rate, mixing levels, and encoding se
 
 Public Python source. The interface shows two input clips, processing options, and logs. FFmpeg is required to run it.
 
-[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+[Background](#context) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Quick start](#quick-start) · [Contact](#contact)
+
+## Context
+
+Video production workflows often need repeatable experiments across frame rates, resolutions, mixing strategies, and encoding parameters. Running individual FFmpeg commands makes iteration difficult for non-technical users.
+
+This project packages the workflow in a desktop interface with reusable settings and progress reporting, so the same experiment can be quickly reproduced across different source material.
+
+## Who it is for
+
+Editors and video-processing learners who want to compare frame mixing and encoding with two clips they own.
 
 ## Example workflow
 
@@ -19,6 +29,30 @@ Choose a primary clip, a secondary clip, and an output path. Process the same in
   <br>
   <em>Main application UI</em>
 </p>
+
+## Capabilities
+
+- Inspect source media metadata (resolution, frame rate, duration, codec)
+- Sample and mix frames from two videos, with three processing profiles: 50% (60fps), 75% (120fps), and 87.5% (240fps)
+- Automatically align the material video's resolution to the content video, unifying frame rate and encoding parameters
+- Use the primary video’s audio, re-encoded as AAC.
+- Use NVIDIA NVENC hardware encoding when supported, significantly speeding up processing
+- PyQt5 interface with real-time progress and detailed logs — no command-line knowledge required
+- Runs on Windows, macOS, and Linux (with dependencies correctly installed)
+
+## Using the interface and workflow
+
+### Choose the two inputs
+
+A is the primary video, and B supplies frames for mixing. FFprobe reads the media details. If the resolutions differ, the program adjusts B to match A.
+
+### Compare frame rates and encoders
+
+Choose 60, 120, or 240 fps to compare the mixing presets. Keep the inputs the same and change only the frame rate to compare playback, file size, and processing time. Software encoding uses libx264. The GPU option uses NVIDIA NVENC.
+
+### Check the exported video and audio
+
+The output targets A’s dimensions and duration. B’s frames loop if needed. Audio from A is encoded as AAC. Try a few seconds of footage first and check the picture, duration, and audio track.
 
 ## Quick Start
 
@@ -41,35 +75,12 @@ pyrcc5 src/resources.qrc -o src/resources.py   # compile Qt icon resources
 python src/main.py
 ```
 
-## Using the interface and workflow
+## Usage
 
-### Choose the two inputs
-
-A is the primary video, and B supplies frames for mixing. FFprobe reads the media details. If the resolutions differ, the program adjusts B to match A.
-
-### Compare frame rates and encoders
-
-Choose 60, 120, or 240 fps to compare the mixing presets. Keep the inputs the same and change only the frame rate to compare playback, file size, and processing time. Software encoding uses libx264. The GPU option uses NVIDIA NVENC.
-
-### Check the exported video and audio
-
-The output targets A’s dimensions and duration. B’s frames loop if needed. Audio from A is encoded as AAC. Try a few seconds of footage first and check the picture, duration, and audio track.
-
-## Context
-
-Video production workflows often need repeatable experiments across frame rates, resolutions, mixing strategies, and encoding parameters. Running individual FFmpeg commands makes iteration difficult for non-technical users.
-
-This project packages the workflow in a desktop interface with reusable settings and progress reporting, so the same experiment can be quickly reproduced across different source material.
-
-## Capabilities
-
-- Inspect source media metadata (resolution, frame rate, duration, codec)
-- Sample and mix frames from two videos, with three processing profiles: 50% (60fps), 75% (120fps), and 87.5% (240fps)
-- Automatically align the material video's resolution to the content video, unifying frame rate and encoding parameters
-- Use the primary video’s audio, re-encoded as AAC.
-- Use NVIDIA NVENC hardware encoding when supported, significantly speeding up processing
-- PyQt5 interface with real-time progress and detailed logs — no command-line knowledge required
-- Runs on Windows, macOS, and Linux (with dependencies correctly installed)
+1. Select two video sources you are authorized to process (content video A and material video B).
+2. Choose a processing profile (start with the 60fps profile for testing) and an output directory.
+3. Enable GPU acceleration when a compatible NVIDIA and FFmpeg environment is available.
+4. Run the job; results are saved to the `output` folder. Validate the output video, audio, and duration.
 
 ## Processing Flow
 
@@ -100,13 +111,6 @@ Frame composition per processing profile:
 | **87.5%** | 240 | 1 : 7 |
 
 Core technologies: Python, PyQt5, NumPy, OpenCV, and FFmpeg.
-
-## Usage
-
-1. Select two video sources you are authorized to process (content video A and material video B).
-2. Choose a processing profile (start with the 60fps profile for testing) and an output directory.
-3. Enable GPU acceleration when a compatible NVIDIA and FFmpeg environment is available.
-4. Run the job; results are saved to the `output` folder. Validate the output video, audio, and duration.
 
 ## Current Limitations
 
