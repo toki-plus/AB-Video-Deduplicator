@@ -1,12 +1,22 @@
-# AB Video Processor
+# AB Video Processor · A desktop frame-mixing experiment
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-AB Video Processor is a Python desktop app for mixing frames from two videos, comparing encoding settings, and testing FFmpeg hardware acceleration.
+Use two videos you own to compare how frame rate, mixing levels, and encoding settings change the output. The desktop interface makes it easy to repeat an experiment with the same clips.
 
-The project samples, mixes, and re-encodes frames from two videos to evaluate how frame rate, encoding settings, and GPU acceleration affect the visual and data characteristics of the output. The repository name `AB-Video-Deduplicator` is the project's original name; it is now maintained as AB Video Processor.
+Public Python source. The interface shows two input clips, processing options, and logs. FFmpeg is required to run it.
 
-> Process only media that you are authorized to use. This is an early experimental release intended for technical research and learning only. It is not intended to bypass platform review, copyright detection, or other security controls.
+## Example workflow
+
+Choose a primary clip, a secondary clip, and an output path. Process the same inputs with two presets, then compare the visuals and logs. The output keeps the primary clip’s audio.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./assets/cover_software.png" alt="Main UI" width="800"/>
+  <br>
+  <em>Main application UI</em>
+</p>
 
 ## Context
 
@@ -23,22 +33,6 @@ This project packages the workflow in a desktop interface with reusable settings
 - Use NVIDIA NVENC hardware encoding when supported, significantly speeding up processing
 - PyQt5 interface with real-time progress and detailed logs — no command-line knowledge required
 - Runs on Windows, macOS, and Linux (with dependencies correctly installed)
-
-## 📸 Screenshots
-
-<p align="center">
-  <a href="https://www.bilibili.com/video/BV1HwgrzbEow" target="_blank">
-    <img src="./assets/cover_demo.png" alt="Demo video cover" width="800"/>
-  </a>
-  <br>
-  <em>Processing demo (click the cover to watch the demo video on Bilibili)</em>
-</p>
-
-<p align="center">
-  <img src="./assets/cover_software.png" alt="Main UI" width="800"/>
-  <br>
-  <em>Main application UI</em>
-</p>
 
 ## Processing Flow
 
@@ -120,10 +114,10 @@ python src/main.py
 
 See [LICENSE](./LICENSE).
 
+## Save this project
 
-## Finance and Quantitative Projects
+Star the project if you want a repeatable frame-mixing and encoding example to revisit.
 
-If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+## About the author
 
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).

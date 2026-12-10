@@ -1,14 +1,26 @@
-# AB Video Processor
+# AB Video Processor · 双素材帧混合实验工具
 
-[简体中文](./README.md) | [English](./README_en.md)
+[English](./README_en.md)
 
-AB Video Processor 是基于 Python、PyQt5 和 FFmpeg 的视频处理桌面工具，用来对比两段视频的帧混合、重新编码和硬件加速效果。
+把两段自有视频放到同一个桌面工具里，比较不同帧率、混合档位和编码设置的输出。适合学习视频处理，也适合反复验证同一组素材更换参数后看起来有什么变化。
 
-项目通过对两段视频进行抽帧、混合与重新编码，研究不同帧率、编码参数和 GPU 加速方案对输出视频视觉表现及数据特征的影响。仓库名 `AB-Video-Deduplicator` 为项目早期命名，现以 AB Video Processor 名义维护。
+公开 Python 源码。用软件截图里的双文件选择区、处理设置和日志，可以快速对应实际操作；运行需要 FFmpeg。
 
-> 请仅处理拥有合法使用权的素材。本项目为早期实验版本，仅供技术研究与学习交流，不用于绕过平台审核、版权识别或其他安全机制。
+## 实际使用示例
+
+先选主视频和辅助视频，再选输出位置和处理档位。用同一组素材跑两次，对照画面和日志。主视频的音轨会保留，方便把注意力放在画面变化上。
+
+## 界面与操作演示
+
+<p align="center">
+  <img src="./assets/cover_software.png" alt="软件主界面" width="800"/>
+  <br>
+  <em>软件主界面</em>
+</p>
 
 ## 项目背景
+
+仓库保留历史名称 `AB-Video-Deduplicator`。请仅使用你有权处理的视频。
 
 在视频处理和内容生产流程中，经常需要验证不同帧率、分辨率、混合策略和编码方式对输出结果的影响。手工执行 FFmpeg 命令不利于非技术用户重复调整和比较参数。
 
@@ -23,22 +35,6 @@ AB Video Processor 是基于 Python、PyQt5 和 FFmpeg 的视频处理桌面工�
 - 在兼容环境下启用 NVIDIA NVENC 硬件编码加速，大幅提升处理速度
 - 基于 PyQt5 的图形界面，无需命令行知识，实时展示处理进度与详细日志
 - 跨平台运行（Windows / macOS / Linux，需正确安装依赖）
-
-## 📸 软件截图
-
-<p align="center">
-  <a href="https://www.bilibili.com/video/BV1HwgrzbEow" target="_blank">
-    <img src="./assets/cover_demo.png" alt="演示视频封面" width="800"/>
-  </a>
-  <br>
-  <em>处理流程演示（点击封面跳转 B 站观看演示视频）</em>
-</p>
-
-<p align="center">
-  <img src="./assets/cover_software.png" alt="软件主界面" width="800"/>
-  <br>
-  <em>软件主界面</em>
-</p>
 
 ## 技术流程
 
@@ -120,10 +116,10 @@ python src/main.py
 
 See [LICENSE](./LICENSE).
 
+## 收藏项目
 
-## 金融与量化项目
+如果你想留一组可重复的视频编码与混合对照实验，欢迎点个 Star。
 
-如果你也关注金融市场、量化交易或交易工具，欢迎查看我在 [TokiQuantLab](https://github.com/TokiQuantLab) 发布的项目。
+## 作者主页
 
-- [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
-- [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
+想看我做的其他工具，或对金融市场和量化交易感兴趣，欢迎访问 [Toki 的 GitHub 主页](https://github.com/toki-plus)。
